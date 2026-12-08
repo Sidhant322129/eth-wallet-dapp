@@ -16,5 +16,13 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "^8.23.0"
+    },
+    "viem": {
+      "ws": "^8.23.0"
+    }
   }
 }
