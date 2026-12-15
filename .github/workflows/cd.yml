@@ -32,7 +32,7 @@ jobs:
             scripts/cdGateCheck.mjs
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -175,7 +175,7 @@ jobs:
           ref: ${{ needs.verify-gates.outputs.sha }}
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -236,7 +236,7 @@ jobs:
           ref: ${{ needs.verify-gates.outputs.sha }}
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -269,7 +269,7 @@ jobs:
           ref: ${{ needs.verify-gates.outputs.sha }}
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
