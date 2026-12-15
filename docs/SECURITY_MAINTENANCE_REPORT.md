@@ -48,3 +48,23 @@ GitHub Actions **Security Scanning #29** ([47968629637](https://github.com/Sidha
 
 ## 6. Remaining Limitations
 - Dev-only advisories remain in `vite <=6.4.3` (`frontend`), `nodemon` (`backend`), and Hardhat 2.30.0 tooling (`contracts-project`) because remediation requires breaking major upgrades (`vite@8`, `hardhat@3`). None affect production runtime bundles or API servers.
+- `gh` CLI is not installed on the local Windows workstation; workflow metadata and job durations were retrieved from GitHub Actions web pages, and internal Render/Vercel deployment IDs remain stored in GitHub Actions job summaries.
+
+## 7. December 15, 2026 Maintenance Cycle (Commit `72caef1`)
+- **Merged Dependabot PRs**:
+  - **PR #7** (`actions/checkout` `v6` → `v7`, `d76b80d`): Merged.
+  - **PR #8** (`actions/setup-node` `v6` → `v7`, `198d553`): Merged.
+  - **PR #11** (`frontend` dependency updates, `fd78bfd`): Merged.
+  - **PR #13** (`backend` dependency updates, `72caef1`): Merged.
+- **Verified Runtime Commit**: `72caef1` (`Merge pull request #13 from Sidhant322129/dependabot/npm_and_yarn/backend/backend-minor-and-patch-f1bd8b26ce`).
+- **GitHub Actions Results (`72caef1`)**:
+  - **CI #37** ([49500563596](https://github.com/Sidhant322129/eth-wallet-dapp/actions/runs/49500563596)): **Passed** (`Frontend CI` `12s`, `Backend CI` `26s`, `Smart Contract CI` `21s`).
+  - **CodeQL #39** ([49500563615](https://github.com/Sidhant322129/eth-wallet-dapp/actions/runs/49500563615)): **Passed**.
+  - **Security Scanning #40** ([49500563721](https://github.com/Sidhant322129/eth-wallet-dapp/actions/runs/49500563721)): **Passed** (`Secret Scan (Gitleaks)` `5s`, `Dependency Audit (Frontend)` `12s`, `Dependency Audit (Backend)` `9s`, `Dependency Audit (Contracts)` `15s`).
+  - **CD #52** ([49500772615](https://github.com/Sidhant322129/eth-wallet-dapp/actions/runs/49500772615)): **Passed** (`2m 29s` total — `Verify Required Gates & Commit Tip` `8s`, `Deploy Backend (Render)` `37s`, `Deploy Frontend (Vercel)` `32s`, `Production Smoke Tests` `17s`, `Mocked Wallet Browser Tests (Playwright)` `44s`).
+  - **Uptime Monitoring #28** ([49501476344](https://github.com/Sidhant322129/eth-wallet-dapp/actions/runs/49501476344)): **Passed** (`10s` total; `Check Production Availability` `7s`).
+- **Live Uptime Endpoint Probe (`scripts/uptimeCheck.mjs`)**:
+  - Frontend (`https://eth-wallet-dapp-eta.vercel.app`): **UP (`200`)**, `778ms`
+  - Backend `/health`: **UP (`200`)**, `403ms`
+  - Backend `/health/ready`: **UP (`200`)**, `1172ms` (`{"database":"up","blockchainRpc":"up"}`)
+- **Git Synchronization**: Local `main` synchronized with `origin/main`, working tree clean.
