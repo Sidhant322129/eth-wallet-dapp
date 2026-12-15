@@ -25,7 +25,7 @@ jobs:
       should_deploy: ${{ steps.gate.outputs.should_deploy }}
     steps:
       - name: Checkout gate script from target commit
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           sparse-checkout: |
@@ -170,7 +170,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout validated commit
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.verify-gates.outputs.sha }}
 
@@ -231,7 +231,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout validated commit
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.verify-gates.outputs.sha }}
 
@@ -264,7 +264,7 @@ jobs:
         working-directory: frontend
     steps:
       - name: Checkout validated commit
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.verify-gates.outputs.sha }}
 
